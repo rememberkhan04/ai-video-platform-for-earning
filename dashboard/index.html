@@ -64,6 +64,22 @@
 
 .earning-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
 .earning-note{margin:14px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:8px;background:rgba(255,254,250,.7);font-size:11px;line-height:1.7;color:var(--muted)}
+.referral-panel{margin:20px 0 24px;padding:22px 23px;background:linear-gradient(125deg,#edf4e8,#fffefa);border:1px solid #d8e5d2;border-radius:12px}
+.referral-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:16px}
+.referral-panel-heading h2{font:600 23px/1.2 var(--serif);margin:5px 0 5px}
+.referral-panel-heading p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.referral-link-row{display:flex;align-items:center;gap:9px}
+.referral-link-value{flex:1;min-width:0;padding:13px 14px;border:1px solid #d7e1d2;border-radius:7px;background:#fffefa;color:var(--ink);font-size:12px;overflow-wrap:anywhere}
+.copy-referral-button{flex:0 0 auto;display:grid;place-items:center;width:45px;height:45px;border:0;border-radius:7px;background:var(--green);color:white;font-size:19px;cursor:pointer}
+.copy-referral-button:hover{background:var(--deep)}
+.copy-referral-button:focus-visible{outline:3px solid #9dbb82;outline-offset:3px}
+.referral-copy-status{min-height:16px;margin:7px 0 0;font-size:10px;color:var(--green)}
+.referral-team-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:9px;background:var(--white)}
+.referral-team-card span{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.referral-team-card strong{display:block;margin-top:5px;font:700 29px/1 var(--sans);color:var(--green)}
+.referral-team-card small{font-size:10px;color:var(--muted)}
+@media(max-width:600px){.referral-panel{padding:18px}.referral-panel-heading{flex-direction:column}.referral-link-row{align-items:stretch}.referral-link-value{font-size:10px}.referral-team-card{padding:14px}}
+
 @media(max-width:900px){.earning-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.earning-stats .stat-card:last-child{grid-column:1/-1}}
 @media(max-width:600px){.earning-stats{grid-template-columns:1fr}.earning-stats .stat-card:last-child{grid-column:auto}}
 
@@ -180,6 +196,19 @@
 <article class="stat-card earnings"><div class="stat-top"><span class="stat-label">Total Earning From Platform</span><span class="stat-icon" aria-hidden="true">₨</span></div><div class="stat-value" id="earningPlatformTotal">₨ 0</div><div class="stat-unit">PKR · approved video rewards</div></article>
 </div>
 <p class="earning-note">Only approved videos count toward your platform earnings. Referral commission will update when referral tracking is connected. Available balance currently reflects approved rewards; withdrawal deductions will appear when payout tracking is added.</p>
+<div class="section-label">Invite friends</div>
+<div class="referral-panel">
+  <div class="referral-panel-heading">
+    <div><span class="form-kicker">GROW YOUR REFERRAL TEAM</span><h2>Invite friends & earn 10%</h2><p>Share your personal referral link with friends and invite them to join Clickmint.</p></div>
+  </div>
+  <div class="referral-link-row">
+    <div class="referral-link-value" id="referralLinkValue">Preparing your referral link…</div>
+    <button class="copy-referral-button" id="copyReferralLink" type="button" aria-label="Copy referral link" title="Copy referral link">⧉</button>
+  </div>
+  <p class="referral-copy-status" id="referralCopyStatus" aria-live="polite"></p>
+  <div class="referral-team-card"><div><span>Referral Team Count</span><small>Friends directly invited by you</small></div><strong id="referralTeamCount">0</strong></div>
+  <p class="earning-note">Your referral link is generated from your account ID and remains the same for this account. Referral registrations and commission tracking will be connected to the database in the next backend stage; the team count currently displays 0 until then.</p>
+</div>
 <div class="section-label">Earning history</div><div class="placeholder"><span class="placeholder-icon">◷</span><h2>Your earning history</h2><p>Your approved video rewards are calculated at ₨100 per video. A detailed transaction history will be added with the payout and referral systems.</p></div>
 </section>
 <section class="dashboard-section" id="section-withdrawal" hidden>
@@ -265,6 +294,7 @@ try {
   } else {
     const user = data.session.user;
     activeUser = user;
+    setupReferralLink(user);
     loadVideoSubmissions();
     const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Creator').trim();
     document.getElementById('userName').textContent = name;
@@ -329,6 +359,24 @@ function updateEarningCalculator() {
 }
 
 document.getElementById('earningVideoCount').addEventListener('input', updateEarningCalculator);
+
+let currentReferralLink = '';
+function setupReferralLink(user) {
+  if (!user?.id) return;
+  const referralCode = 'CM' + user.id.replace(/-/g, '').toUpperCase();
+  currentReferralLink = window.location.origin + '/signup/?ref=' + encodeURIComponent(referralCode);
+  document.getElementById('referralLinkValue').textContent = currentReferralLink;
+}
+document.getElementById('copyReferralLink').addEventListener('click', async () => {
+  const status = document.getElementById('referralCopyStatus');
+  if (!currentReferralLink) { status.textContent = 'Your referral link is not ready yet.'; return; }
+  try {
+    await navigator.clipboard.writeText(currentReferralLink);
+    status.textContent = 'Referral link copied. Share it with your friends!';
+  } catch {
+    status.textContent = 'Copy is unavailable in this browser. Please select and copy the link.';
+  }
+});
 
 const withdrawalMethodInputs = document.querySelectorAll('input[name="withdrawalMethod"]');
 const withdrawalDetails = document.getElementById('withdrawalDetails');
