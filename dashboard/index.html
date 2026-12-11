@@ -287,24 +287,40 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') closeMobileMenu();
 });
 
-try {
-  const { data, error } = await supabase.auth.getSession();
-  if (error || !data?.session?.user) {
-    openLogin();
-  } else {
-    const user = data.session.user;
-    activeUser = user;
-    setupReferralLink(user);
-    loadVideoSubmissions();
-    const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Creator').trim();
-    document.getElementById('userName').textContent = name;
-    document.getElementById('accountEmail').textContent = user.email || '';
-    loading.hidden = true;
-    app.hidden = false;
+async function initializeDashboard() {
+  let lastSessionError = null;
+  // Retry temporary session/network failures before deciding that access is unavailable.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const { data, error } = await supabase.auth.getSession();
+      if (error) throw error;
+      if (!data?.session?.user) {
+        // Redirect only after Supabase successfully confirms there is no signed-in user.
+        openLogin();
+        return;
+      }
+      const user = data.session.user;
+      activeUser = user;
+      setupReferralLink(user);
+      loadVideoSubmissions();
+      const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Creator').trim();
+      document.getElementById('userName').textContent = name;
+      document.getElementById('accountEmail').textContent = user.email || '';
+      loading.hidden = true;
+      app.hidden = false;
+      return;
+    } catch (error) {
+      lastSessionError = error;
+      console.warn('Dashboard session check failed:', error);
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 700));
+    }
   }
-} catch {
-  openLogin();
+  // Keep the user on this page when session verification is temporarily unavailable.
+  // This prevents a dashboard <-> login redirect loop caused by transient errors.
+  loading.innerHTML = '<div style="max-width:420px;padding:24px;text-align:center"><strong>Unable to verify your session right now.</strong><p style="font-size:13px;line-height:1.6;color:var(--muted)">Please check your internet connection and try again. You will not be signed out because of a temporary connection issue.</p><button id="retrySessionCheck" type="button" style="padding:11px 18px;border:0;border-radius:6px;background:var(--green);color:white;font-weight:700;cursor:pointer">Try again</button></div>';
+  document.getElementById('retrySessionCheck').addEventListener('click', () => window.location.reload());
 }
+await initializeDashboard();
 
 
 function setUploadMessage(message, isError = false) {
