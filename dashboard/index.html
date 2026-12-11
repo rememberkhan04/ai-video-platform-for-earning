@@ -254,6 +254,7 @@ const uploadMessage = document.getElementById('uploadMessage');
 const scanPanel = document.getElementById('scanPanel');
 let selectedFile = null;
 let activeUser = null;
+let currentReferralLink = '';
 
 
 function openLogin() { window.location.replace('/login/'); }
@@ -376,7 +377,6 @@ function updateEarningCalculator() {
 
 document.getElementById('earningVideoCount').addEventListener('input', updateEarningCalculator);
 
-let currentReferralLink = '';
 function setupReferralLink(user) {
   if (!user?.id) return;
   const referralCode = 'CM' + user.id.replace(/-/g, '').toUpperCase();
