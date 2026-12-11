@@ -18,6 +18,20 @@
 @media(max-width:760px){.stats-grid{grid-template-columns:1fr;gap:13px}.stat-card{min-height:145px;padding:20px}.stat-value{margin-top:17px}.activation-card{align-items:flex-start;flex-direction:column;padding:21px}.activation-status{margin-left:57px}.site-header{height:66px;padding:0 17px}.brand{font-size:20px}.mark{width:33px;height:33px}.menu-toggle{display:grid;place-items:center}.account-email{display:none}.dashboard-layout{display:block;min-height:calc(100vh - 66px)}.sidebar{position:fixed;z-index:30;top:66px;bottom:0;left:0;width:min(285px,84vw);min-height:0;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 35px rgba(0,0,0,.12)}body.sidebar-open .sidebar{transform:translateX(0)}.mobile-overlay{position:fixed;inset:66px 0 0;background:rgba(12,29,22,.42);z-index:25}body.sidebar-open .mobile-overlay{display:block}.main-area{padding:34px 18px 55px}.section-label{margin-top:34px}.overview:after{right:12px;font-size:95px}}
 @media(min-width:761px){.sidebar{position:sticky;top:72px;height:calc(100vh - 72px)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.upload-panel,.scan-panel,.video-list{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:18px}
+.upload-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.upload-copy{display:flex;align-items:center;gap:14px}.upload-symbol{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#e8f1df;color:var(--green);font-size:25px}
+.upload-copy h2,.scan-heading h2{font:600 23px/1.2 var(--serif);margin:0 0 6px}.upload-copy p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
+.upload-button,.submit-video-button{border:0;border-radius:7px;padding:13px 18px;font-size:12px;font-weight:800;cursor:pointer}
+.upload-button{background:#e9f1e8;color:var(--deep);border:1px solid #d1dfd0}.submit-video-button{grid-column:1/-1;background:var(--green);color:white}.submit-video-button:disabled{opacity:.45;cursor:not-allowed}
+.selected-video,.upload-message{grid-column:1/-1;font-size:12px;color:var(--muted);margin:0;overflow-wrap:anywhere}.selected-video{padding:10px 12px;background:#f4f6ef;border-radius:6px;color:var(--ink)}
+.scan-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}.scan-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--green)}.scan-status{font-size:11px;font-weight:800;color:var(--green);background:#e8f3e9;padding:8px 11px;border-radius:30px}
+.scan-progress{height:7px;background:#e8ece5;border-radius:20px;overflow:hidden;margin:20px 0}.scan-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#2e9a62,#8acb70);border-radius:20px;transition:width .35s}
+.scan-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(190px,.8fr);gap:20px}.scan-steps{display:grid;gap:9px}.scan-step{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px;border:1px solid var(--line);border-radius:8px}.step-dot{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#edf0e9;color:#69766d;font-size:11px;font-weight:800}.scan-step b{display:block;font-size:12px}.scan-step small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.scan-step strong{font-size:10px;color:var(--muted)}.scan-step.done .step-dot{background:#dff2e4;color:#16713c}.scan-step.done strong{color:#16713c}.scan-step.failed .step-dot{background:#fae4e0;color:#b44232}.scan-step.failed strong{color:#b44232}.scan-step.review .step-dot{background:#fff0d7;color:#9a6418}.scan-note{background:#f7f5ed;border-radius:8px;padding:14px;display:flex;gap:10px;align-items:flex-start;color:#856a3b}.scan-note p{font-size:11px;line-height:1.7;margin:0;color:#77684e}
+.video-list{padding:0;overflow:hidden}.video-empty{padding:19px 20px;color:var(--muted);font-size:12px}.video-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line)}.video-row:last-child{border-bottom:0}.video-row b{display:block;font-size:12px;overflow-wrap:anywhere}.video-row small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.video-pill{white-space:nowrap;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:800;background:#e7f3e9;color:#267144}.video-pill.rejected{background:#fae6e2;color:#ad4438}.video-pill.pending{background:#fff0d7;color:#96651c}
+@media(max-width:600px){.upload-panel{grid-template-columns:1fr}.upload-button{width:100%}.scan-layout{grid-template-columns:1fr}.scan-note{order:-1}.scan-panel,.upload-panel{padding:18px}.scan-step{grid-template-columns:28px minmax(0,1fr) auto;padding:9px 7px}.video-row{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -56,7 +70,35 @@
 </div>
 <div class="activation-card" aria-label="Account activation status"><div class="activation-copy"><span class="activation-icon" aria-hidden="true">✳</span><div><h2>Account Activation</h2><p>Complete the account activation process to access creator features.</p></div></div><span class="activation-status">Not activated</span></div>
 </section>
-<section class="dashboard-section" id="section-upload" hidden><div class="eyebrow">Creator tools</div><h1>Upload <em>Video.</em></h1><p class="intro">Submit your original videos for review and approval.</p><div class="section-label">Upload video</div><div class="placeholder"><span class="placeholder-icon">＋</span><h2>Video submission</h2><p>This section is ready. Upload fields, video requirements, and submission status will be added in the next stage.</p></div></section>
+<section class="dashboard-section" id="section-upload" hidden>
+<div class="eyebrow">Creator tools</div><h1>Upload <em>Video.</em></h1><p class="intro">Upload original videos. Your file will be checked for length, clarity and basic quality before it enters review.</p>
+<div class="section-label">Submit a video</div>
+<div class="upload-panel">
+  <div class="upload-copy"><div class="upload-symbol">＋</div><div><h2>Choose your video</h2><p>MP4, WebM or MOV · Maximum 500 MB · 5 seconds to 3 minutes</p></div></div>
+  <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>
+  <button class="upload-button" id="chooseVideo" type="button">＋ Select video</button>
+  <div id="selectedVideo" class="selected-video" hidden></div>
+  <button class="submit-video-button" id="submitVideo" type="button" disabled>Upload &amp; start scanning</button>
+  <p class="upload-message" id="uploadMessage" role="status" aria-live="polite">Only upload videos you own or are licensed to use.</p>
+</div>
+<div class="scan-panel" id="scanPanel" hidden>
+  <div class="scan-heading"><div><span class="scan-kicker">AUTOMATIC CHECKS</span><h2>Video scanning</h2></div><span class="scan-status" id="scanStatus">Preparing</span></div>
+  <div class="scan-progress"><span id="scanProgressBar"></span></div>
+  <div class="scan-layout">
+    <div class="scan-steps" id="scanSteps">
+      <div class="scan-step" data-check="length"><span class="step-dot">1</span><span><b>Length</b><small>Checking video duration</small></span><strong>Waiting</strong></div>
+      <div class="scan-step" data-check="original"><span class="step-dot">2</span><span><b>Original</b><small>Originality requires review</small></span><strong>Waiting</strong></div>
+      <div class="scan-step" data-check="blurry"><span class="step-dot">3</span><span><b>Blurry</b><small>Checking visual clarity</small></span><strong>Waiting</strong></div>
+      <div class="scan-step" data-check="quality"><span class="step-dot">4</span><span><b>Quality</b><small>Checking resolution and file</small></span><strong>Waiting</strong></div>
+      <div class="scan-step" data-check="approved"><span class="step-dot">5</span><span><b>Approval</b><small>Final decision after review</small></span><strong>Waiting</strong></div>
+    </div>
+    <div class="scan-note"><span>ⓘ</span><p>Automatic checks are preliminary. The originality check and final approval are completed during review. Passing the scan does not guarantee approval.</p></div>
+  </div>
+</div>
+<div class="section-label">Approved videos</div><div class="video-list" id="approvedVideos"><div class="video-empty">No approved videos yet.</div></div>
+<div class="section-label">Rejected videos</div><div class="video-list" id="rejectedVideos"><div class="video-empty">No rejected videos yet.</div></div>
+<div class="section-label">Under review</div><div class="video-list" id="pendingVideos"><div class="video-empty">No videos awaiting review.</div></div>
+</section>
 <section class="dashboard-section" id="section-earning" hidden><div class="eyebrow">Your performance</div><h1>Your <em>Earning.</em></h1><p class="intro">Keep track of your approved video rewards and earning history.</p><div class="section-label">Earning overview</div><div class="placeholder"><span class="placeholder-icon">↗</span><h2>Earning summary</h2><p>Your balance, approved rewards, and earning history will appear here once this section is developed.</p></div></section>
 <section class="dashboard-section" id="section-withdrawal" hidden><div class="eyebrow">Get paid</div><h1><em>Withdrawal.</em></h1><p class="intro">Review your available balance and manage payout requests.</p><div class="section-label">Payout center</div><div class="placeholder"><span class="placeholder-icon">⇧</span><h2>Withdrawal center</h2><p>Withdrawal methods, minimum balance, and request history will be added here in the next stage.</p></div></section>
 <section class="dashboard-section" id="section-activate" hidden><div class="eyebrow">Account status</div><h1>Account <em>Activate.</em></h1><p class="intro">Manage the activation status and eligibility of your creator account.</p><div class="section-label">Activation</div><div class="placeholder"><span class="placeholder-icon">✳</span><h2>Account activation</h2><p>Your account activation details and any required steps will be displayed here after we define the activation process.</p></div></section>
@@ -72,6 +114,15 @@ const loading = document.getElementById('loading');
 const app = document.getElementById('dashboardApp');
 const menuToggle = document.getElementById('menuToggle');
 const mobileOverlay = document.getElementById('mobileOverlay');
+const videoInput = document.getElementById('videoFile');
+const chooseVideoButton = document.getElementById('chooseVideo');
+const submitVideoButton = document.getElementById('submitVideo');
+const selectedVideo = document.getElementById('selectedVideo');
+const uploadMessage = document.getElementById('uploadMessage');
+const scanPanel = document.getElementById('scanPanel');
+let selectedFile = null;
+let activeUser = null;
+
 
 function openLogin() { window.location.replace('/login/'); }
 function closeMobileMenu() {
@@ -110,6 +161,8 @@ try {
     openLogin();
   } else {
     const user = data.session.user;
+    activeUser = user;
+    loadVideoSubmissions();
     const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Creator').trim();
     document.getElementById('userName').textContent = name;
     document.getElementById('accountEmail').textContent = user.email || '';
@@ -119,6 +172,169 @@ try {
 } catch {
   openLogin();
 }
+
+
+function setUploadMessage(message, isError = false) {
+  uploadMessage.textContent = message;
+  uploadMessage.style.color = isError ? '#ad4438' : '';
+}
+chooseVideoButton.addEventListener('click', () => videoInput.click());
+videoInput.addEventListener('change', () => {
+  selectedFile = videoInput.files?.[0] || null;
+  if (!selectedFile) {
+    selectedVideo.hidden = true;
+    submitVideoButton.disabled = true;
+    return;
+  }
+  selectedVideo.textContent = selectedFile.name + ' · ' + (selectedFile.size / 1024 / 1024).toFixed(1) + ' MB';
+  selectedVideo.hidden = false;
+  submitVideoButton.disabled = false;
+  setUploadMessage('Ready to scan. Make sure this is your original or properly licensed content.');
+});
+function setScanStep(key, state, label) {
+  const step = scanPanel.querySelector('[data-check="' + key + '"]');
+  if (!step) return;
+  step.classList.remove('done','failed','review');
+  if (state) step.classList.add(state);
+  step.querySelector('strong').textContent = label;
+}
+function setScanProgress(percent, status) {
+  document.getElementById('scanProgressBar').style.width = percent + '%';
+  document.getElementById('scanStatus').textContent = status;
+}
+function readVideoMetadata(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.muted = true;
+    video.onloadedmetadata = () => {
+      const result = { duration: video.duration, width: video.videoWidth, height: video.videoHeight, url };
+      video.removeAttribute('src'); video.load(); URL.revokeObjectURL(url);
+      resolve(result);
+    };
+    video.onerror = () => { URL.revokeObjectURL(url); reject(new Error('This video could not be read. Please try an MP4, WebM or MOV file.')); };
+    video.src = url;
+  });
+}
+async function estimateBlur(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const video = document.createElement('video');
+    video.preload = 'auto'; video.muted = true; video.src = url;
+    await new Promise((resolve, reject) => {
+      video.onloadeddata = resolve; video.onerror = () => reject(new Error('Could not inspect video frames'));
+    });
+    video.currentTime = Math.min(1, Math.max(0, video.duration / 2));
+    await new Promise((resolve) => { video.onseeked = resolve; setTimeout(resolve, 2500); });
+    const canvas = document.createElement('canvas');
+    canvas.width = 160; canvas.height = 90;
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const gray = new Float32Array(canvas.width * canvas.height);
+    for (let i = 0, p = 0; i < pixels.length; i += 4, p++) gray[p] = (pixels[i] * .299 + pixels[i+1] * .587 + pixels[i+2] * .114);
+    let sum = 0, count = 0;
+    for (let y = 1; y < canvas.height - 1; y++) for (let x = 1; x < canvas.width - 1; x++) {
+      const i = y * canvas.width + x;
+      const lap = 4 * gray[i] - gray[i-1] - gray[i+1] - gray[i-canvas.width] - gray[i+canvas.width];
+      sum += lap * lap; count++;
+    }
+    video.removeAttribute('src'); video.load();
+    return sum / Math.max(1, count);
+  } finally { URL.revokeObjectURL(url); }
+}
+function renderVideoList(elementId, rows, kind) {
+  const container = document.getElementById(elementId);
+  container.replaceChildren();
+  if (!rows.length) {
+    const empty = document.createElement('div');
+    empty.className = 'video-empty';
+    empty.textContent = kind === 'approved' ? 'No approved videos yet.' : kind === 'rejected' ? 'No rejected videos yet.' : 'No videos awaiting review.';
+    container.append(empty); return;
+  }
+  rows.forEach((row) => {
+    const item = document.createElement('div'); item.className = 'video-row';
+    const details = document.createElement('div');
+    const title = document.createElement('b'); title.textContent = row.title || row.original_filename || 'Video submission';
+    const meta = document.createElement('small');
+    meta.textContent = new Date(row.created_at).toLocaleDateString() + (row.review_note ? ' · ' + row.review_note : '');
+    const pill = document.createElement('span'); pill.className = 'video-pill ' + kind;
+    pill.textContent = kind === 'approved' ? 'Approved' : kind === 'rejected' ? 'Rejected' : 'Under review';
+    details.append(title, meta); item.append(details, pill); container.append(item);
+  });
+}
+async function loadVideoSubmissions() {
+  if (!activeUser) return;
+  const { data, error } = await supabase.from('video_submissions')
+    .select('id,title,original_filename,status,review_note,created_at')
+    .eq('user_id', activeUser.id).order('created_at', {ascending:false});
+  if (error) { console.error('Could not load video submissions:', error.message); return; }
+  renderVideoList('approvedVideos', data.filter(v => v.status === 'approved'), 'approved');
+  renderVideoList('rejectedVideos', data.filter(v => v.status === 'rejected'), 'rejected');
+  renderVideoList('pendingVideos', data.filter(v => v.status === 'pending_review'), 'pending');
+}
+submitVideoButton.addEventListener('click', async () => {
+  if (!selectedFile || !activeUser) return;
+  if (!/^video\/(mp4|webm|quicktime)$/.test(selectedFile.type) && !/\.(mp4|webm|mov)$/i.test(selectedFile.name)) {
+    setUploadMessage('Please select an MP4, WebM or MOV video.', true); return;
+  }
+  if (selectedFile.size > 500 * 1024 * 1024) {
+    setUploadMessage('The maximum video size is 500 MB.', true); return;
+  }
+  submitVideoButton.disabled = true; chooseVideoButton.disabled = true;
+  scanPanel.hidden = false;
+  ['length','original','blurry','quality','approved'].forEach(k => setScanStep(k, '', 'Waiting'));
+  setScanProgress(5, 'Scanning');
+  let meta;
+  try {
+    meta = await readVideoMetadata(selectedFile);
+    const validLength = Number.isFinite(meta.duration) && meta.duration >= 5 && meta.duration <= 180;
+    setScanStep('length', validLength ? 'done' : 'failed', validLength ? 'Passed' : 'Failed');
+    setScanProgress(25, 'Length checked');
+    setScanStep('original', 'review', 'Manual review');
+    let blurScore = null, blurPass = true;
+    try { blurScore = await estimateBlur(selectedFile); blurPass = blurScore >= 35; } catch (e) { console.info('Blur check unavailable:', e.message); }
+    setScanStep('blurry', blurPass ? (blurScore === null ? 'review' : 'done') : 'failed', blurScore === null ? 'Not assessed' : blurPass ? 'Passed' : 'Possible blur');
+    setScanProgress(50, 'Clarity checked');
+    const qualityPass = meta.width >= 640 && meta.height >= 360;
+    setScanStep('quality', qualityPass ? 'done' : 'failed', qualityPass ? (meta.width + ' × ' + meta.height) : 'Low resolution');
+    setScanProgress(70, 'Quality checked');
+    const autoRejected = !validLength || !qualityPass || !blurPass;
+    const status = autoRejected ? 'rejected' : 'pending_review';
+    const note = !validLength ? 'Video length must be between 5 seconds and 3 minutes.' : !qualityPass ? 'Minimum video resolution is 640 × 360.' : !blurPass ? 'The automated clarity check detected possible blur.' : null;
+    setScanStep('approved', autoRejected ? 'failed' : 'review', autoRejected ? 'Not eligible' : 'Awaiting reviewer');
+    const safeName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100);
+    const path = activeUser.id + '/' + crypto.randomUUID() + '-' + safeName;
+    setUploadMessage('Uploading video securely to your account…');
+    const { error: storageError } = await supabase.storage.from('creator-videos').upload(path, selectedFile, {contentType:selectedFile.type || 'video/mp4', upsert:false});
+    if (storageError) throw storageError;
+    const { error: rowError } = await supabase.from('video_submissions').insert({
+      user_id: activeUser.id, title: selectedFile.name.replace(/\.[^.]+$/, '').slice(0,160) || 'Video submission',
+      storage_path:path, original_filename:selectedFile.name, file_size_bytes:selectedFile.size,
+      duration_seconds:Number.isFinite(meta.duration) ? meta.duration : null,
+      width:meta.width, height:meta.height,
+      scan_results:{length_pass:validLength,blur_score:blurScore,blur_pass:blurPass,quality_pass:qualityPass,originality:'manual_review'},
+      status, review_note:note
+    });
+    if (rowError) {
+      await supabase.storage.from('creator-videos').remove([path]);
+      throw rowError;
+    }
+    setScanProgress(100, autoRejected ? 'Scan complete' : 'Submitted');
+    setUploadMessage(autoRejected ? 'Your video was uploaded, but it did not pass the automatic checks. See Rejected Videos.' : 'Upload complete. Your video is now waiting for originality and final approval review.');
+    await loadVideoSubmissions();
+    selectedFile = null; videoInput.value = ''; selectedVideo.hidden = true;
+  } catch (error) {
+    console.error('Video upload failed:', error);
+    setUploadMessage(error.message || 'Upload failed. Please try again.', true);
+    setScanStatusError();
+  } finally {
+    submitVideoButton.disabled = !selectedFile;
+    chooseVideoButton.disabled = false;
+  }
+});
+function setScanStatusError() { document.getElementById('scanStatus').textContent = 'Error'; }
 
 supabase.auth.onAuthStateChange((event) => {
   if (event === 'SIGNED_OUT') openLogin();
