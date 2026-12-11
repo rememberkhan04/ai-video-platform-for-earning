@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f5f2e9">
 <meta name="robots" content="noindex,nofollow">
 <title>Dashboard | Clickmint</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://csinprqhilbjucskfqtf.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -42,11 +42,11 @@ const app = document.getElementById('dashboardApp');
 function openLogin() { window.location.replace('/login/'); }
 
 try {
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data?.user) {
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data?.session?.user) {
     openLogin();
   } else {
-    const user = data.user;
+    const user = data.session.user;
     const name = (user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Creator').trim();
     document.getElementById('userName').textContent = name;
     document.getElementById('overviewHeading').textContent = 'Welcome to Clickmint, ' + name + '.';
