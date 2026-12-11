@@ -32,6 +32,32 @@
 .video-list{padding:0;overflow:hidden}.video-empty{padding:19px 20px;color:var(--muted);font-size:12px}.video-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line)}.video-row:last-child{border-bottom:0}.video-row b{display:block;font-size:12px;overflow-wrap:anywhere}.video-row small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.video-pill{white-space:nowrap;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:800;background:#e7f3e9;color:#267144}.video-pill.rejected{background:#fae6e2;color:#ad4438}.video-pill.pending{background:#fff0d7;color:#96651c}
 @media(max-width:600px){.upload-panel{grid-template-columns:1fr}.upload-button{width:100%}.scan-layout{grid-template-columns:1fr}.scan-note{order:-1}.scan-panel,.upload-panel{padding:18px}.scan-step{grid-template-columns:28px minmax(0,1fr) auto;padding:9px 7px}.video-row{align-items:flex-start}}
 
+
+.upload-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(240px,1.35fr);gap:12px;margin:27px 0 8px}
+.upload-mini-stat,.upload-calculator{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:17px 18px;min-width:0}
+.upload-mini-stat>span{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.upload-mini-stat strong{display:block;font:700 25px/1.2 var(--sans);letter-spacing:-.04em;margin:10px 0 4px;color:var(--green)}
+.upload-mini-stat small,.calculator-rate{font-size:10px;color:var(--muted)}
+.upload-calculator{display:grid;grid-template-columns:1fr 88px;gap:8px 12px;align-items:center;background:#f0f5e9;border-color:#dce8d4}
+.calculator-kicker{display:block;font-size:8px;letter-spacing:.14em;font-weight:800;color:var(--green);margin-bottom:4px}
+.upload-calculator b{font:600 16px/1.2 var(--serif)}
+.upload-calculator label{font-size:10px;color:var(--muted);grid-column:1}
+.upload-calculator input{width:88px;grid-column:2;grid-row:2;padding:8px;border:1px solid #cbd9c6;border-radius:6px;background:white;color:var(--ink);font:700 13px var(--sans)}
+.calculator-result{grid-column:1/-1;border-top:1px solid #d7e2d1;padding-top:9px;display:flex;align-items:center;justify-content:space-between}
+.calculator-result small{font-size:10px;color:var(--muted)}
+.calculator-result strong{font-size:18px;color:var(--green)}
+.upload-calculator .calculator-rate{grid-column:1/-1}
+.scan-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;height:8px;background:transparent;overflow:visible;margin:20px 0 8px}
+.scan-progress-segment{height:8px;background:#e8ece5;border-radius:20px;overflow:hidden}
+.scan-progress-segment span{display:block;width:0;height:100%;background:#35a565;border-radius:20px;transition:width .35s}
+.scan-progress-segment.complete span{width:100%}
+.scan-progress-segment.review span{width:100%;background:#e0a13e}
+.scan-progress-labels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:20px}
+.scan-progress-labels span{text-align:center;font-size:9px;font-weight:800;color:var(--muted);white-space:nowrap}
+.scan-progress-labels span.active{color:#22804b}
+@media(max-width:760px){.upload-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.upload-calculator{grid-column:1/-1}}
+@media(max-width:420px){.upload-mini-stat{padding:14px}.upload-mini-stat strong{font-size:21px}.scan-progress-labels span{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -71,10 +97,21 @@
 <div class="activation-card" aria-label="Account activation status"><div class="activation-copy"><span class="activation-icon" aria-hidden="true">✳</span><div><h2>Account Activation</h2><p>Complete the account activation process to access creator features.</p></div></div><span class="activation-status">Not activated</span></div>
 </section>
 <section class="dashboard-section" id="section-upload" hidden>
-<div class="eyebrow">Creator tools</div><h1>Upload <em>Video.</em></h1><p class="intro">Upload original videos. Your file will be checked for length, clarity and basic quality before it enters review.</p>
+<div class="eyebrow">Creator tools</div><h1>Upload <em>Video.</em></h1><p class="intro">Upload original videos. Every video must be at least 10 seconds long and no longer than 3 minutes. Videos are checked for clarity and quality before review.</p>
+<div class="upload-summary">
+  <article class="upload-mini-stat"><span>Total Earning</span><strong id="uploadTotalEarning">₨ 0</strong><small>PKR from approved videos</small></article>
+  <article class="upload-mini-stat"><span>Total Videos Approved</span><strong id="uploadApprovedCount">0</strong><small>Approved videos</small></article>
+  <article class="upload-calculator">
+    <div><span class="calculator-kicker">REWARD CALCULATOR</span><b>Calculate your earning</b></div>
+    <label for="earningVideoCount">Approved videos</label>
+    <input id="earningVideoCount" type="number" min="0" step="1" value="0" inputmode="numeric">
+    <div class="calculator-result"><small>Estimated reward</small><strong id="earningEstimate">₨ 0</strong></div>
+    <small class="calculator-rate">₨ 100 per approved video</small>
+  </article>
+</div>
 <div class="section-label">Submit a video</div>
 <div class="upload-panel">
-  <div class="upload-copy"><div class="upload-symbol">＋</div><div><h2>Choose your video</h2><p>MP4, WebM or MOV · Maximum 500 MB · 5 seconds to 3 minutes</p></div></div>
+  <div class="upload-copy"><div class="upload-symbol">＋</div><div><h2>Choose your video</h2><p>MP4, WebM or MOV · Maximum 500 MB · Minimum 10 seconds · Maximum 3 minutes</p></div></div>
   <input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden>
   <button class="upload-button" id="chooseVideo" type="button">＋ Select video</button>
   <div id="selectedVideo" class="selected-video" hidden></div>
@@ -83,7 +120,14 @@
 </div>
 <div class="scan-panel" id="scanPanel" hidden>
   <div class="scan-heading"><div><span class="scan-kicker">AUTOMATIC CHECKS</span><h2>Video scanning</h2></div><span class="scan-status" id="scanStatus">Preparing</span></div>
-  <div class="scan-progress"><span id="scanProgressBar"></span></div>
+  <div class="scan-progress" aria-label="Video scanning progress">
+    <div class="scan-progress-segment" data-progress="length"><span></span></div>
+    <div class="scan-progress-segment" data-progress="original"><span></span></div>
+    <div class="scan-progress-segment" data-progress="blurry"><span></span></div>
+    <div class="scan-progress-segment" data-progress="quality"><span></span></div>
+    <div class="scan-progress-segment" data-progress="approved"><span></span></div>
+  </div>
+  <div class="scan-progress-labels"><span>Length</span><span>Original</span><span>Blurry</span><span>Quality</span><span>Approved</span></div>
   <div class="scan-layout">
     <div class="scan-steps" id="scanSteps">
       <div class="scan-step" data-check="length"><span class="step-dot">1</span><span><b>Length</b><small>Checking video duration</small></span><strong>Waiting</strong></div>
@@ -199,9 +243,23 @@ function setScanStep(key, state, label) {
   step.querySelector('strong').textContent = label;
 }
 function setScanProgress(percent, status) {
-  document.getElementById('scanProgressBar').style.width = percent + '%';
   document.getElementById('scanStatus').textContent = status;
+  const thresholds = {length:20, original:40, blurry:60, quality:80, approved:100};
+  Object.entries(thresholds).forEach(([key, threshold], index) => {
+    const segment = scanPanel.querySelector('[data-progress="' + key + '"]');
+    const label = scanPanel.querySelectorAll('.scan-progress-labels span')[index];
+    segment.classList.toggle('complete', percent >= threshold && key !== 'original' && key !== 'approved');
+    segment.classList.toggle('review', (key === 'original' || key === 'approved') && percent >= threshold);
+    label.classList.toggle('active', percent >= threshold);
+  });
 }
+function updateEarningCalculator() {
+  const input = document.getElementById('earningVideoCount');
+  const count = Math.max(0, Math.floor(Number(input.value) || 0));
+  document.getElementById('earningEstimate').textContent = '₨ ' + (count * 100).toLocaleString('en-PK');
+}
+document.getElementById('earningVideoCount').addEventListener('input', updateEarningCalculator);
+
 function readVideoMetadata(file) {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
@@ -270,9 +328,14 @@ async function loadVideoSubmissions() {
     .select('id,title,original_filename,status,review_note,created_at')
     .eq('user_id', activeUser.id).order('created_at', {ascending:false});
   if (error) { console.error('Could not load video submissions:', error.message); return; }
-  renderVideoList('approvedVideos', data.filter(v => v.status === 'approved'), 'approved');
+  const approvedRows = data.filter(v => v.status === 'approved');
+  renderVideoList('approvedVideos', approvedRows, 'approved');
   renderVideoList('rejectedVideos', data.filter(v => v.status === 'rejected'), 'rejected');
   renderVideoList('pendingVideos', data.filter(v => v.status === 'pending_review'), 'pending');
+  document.getElementById('uploadApprovedCount').textContent = approvedRows.length.toLocaleString('en-PK');
+  document.getElementById('uploadTotalEarning').textContent = '₨ ' + (approvedRows.length * 100).toLocaleString('en-PK');
+  document.getElementById('earningVideoCount').value = approvedRows.length;
+  updateEarningCalculator();
 }
 submitVideoButton.addEventListener('click', async () => {
   if (!selectedFile || !activeUser) return;
@@ -285,24 +348,24 @@ submitVideoButton.addEventListener('click', async () => {
   submitVideoButton.disabled = true; chooseVideoButton.disabled = true;
   scanPanel.hidden = false;
   ['length','original','blurry','quality','approved'].forEach(k => setScanStep(k, '', 'Waiting'));
-  setScanProgress(5, 'Scanning');
+  setScanProgress(0, 'Scanning');
   let meta;
   try {
     meta = await readVideoMetadata(selectedFile);
-    const validLength = Number.isFinite(meta.duration) && meta.duration >= 5 && meta.duration <= 180;
+    const validLength = Number.isFinite(meta.duration) && meta.duration >= 10 && meta.duration <= 180;
     setScanStep('length', validLength ? 'done' : 'failed', validLength ? 'Passed' : 'Failed');
-    setScanProgress(25, 'Length checked');
+    setScanProgress(20, 'Length checked');
     setScanStep('original', 'review', 'Manual review');
     let blurScore = null, blurPass = true;
     try { blurScore = await estimateBlur(selectedFile); blurPass = blurScore >= 35; } catch (e) { console.info('Blur check unavailable:', e.message); }
     setScanStep('blurry', blurPass ? (blurScore === null ? 'review' : 'done') : 'failed', blurScore === null ? 'Not assessed' : blurPass ? 'Passed' : 'Possible blur');
-    setScanProgress(50, 'Clarity checked');
+    setScanProgress(60, 'Clarity checked');
     const qualityPass = meta.width >= 640 && meta.height >= 360;
     setScanStep('quality', qualityPass ? 'done' : 'failed', qualityPass ? (meta.width + ' × ' + meta.height) : 'Low resolution');
-    setScanProgress(70, 'Quality checked');
+    setScanProgress(80, 'Quality checked');
     const autoRejected = !validLength || !qualityPass || !blurPass;
     const status = autoRejected ? 'rejected' : 'pending_review';
-    const note = !validLength ? 'Video length must be between 5 seconds and 3 minutes.' : !qualityPass ? 'Minimum video resolution is 640 × 360.' : !blurPass ? 'The automated clarity check detected possible blur.' : null;
+    const note = !validLength ? 'Video must be at least 10 seconds and no longer than 3 minutes.' : !qualityPass ? 'Minimum video resolution is 640 × 360.' : !blurPass ? 'The automated clarity check detected possible blur.' : null;
     setScanStep('approved', autoRejected ? 'failed' : 'review', autoRejected ? 'Not eligible' : 'Awaiting reviewer');
     const safeName = selectedFile.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-100);
     const path = activeUser.id + '/' + crypto.randomUUID() + '-' + safeName;
@@ -321,7 +384,7 @@ submitVideoButton.addEventListener('click', async () => {
       await supabase.storage.from('creator-videos').remove([path]);
       throw rowError;
     }
-    setScanProgress(100, autoRejected ? 'Scan complete' : 'Submitted');
+    setScanProgress(100, autoRejected ? 'Scan complete' : 'Submitted for review');
     setUploadMessage(autoRejected ? 'Your video was uploaded, but it did not pass the automatic checks. See Rejected Videos.' : 'Upload complete. Your video is now waiting for originality and final approval review.');
     await loadVideoSubmissions();
     selectedFile = null; videoInput.value = ''; selectedVideo.hidden = true;
