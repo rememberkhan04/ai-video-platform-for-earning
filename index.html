@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="Create original, high-quality videos and earn 100 PKR for every approved submission on Clickmint. Invite friends and earn 10% referral commission.">
+  <title>Clickmint — Make Something. Earn Something.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f5f2e9;
+      --paper-light: #fbfaf6;
+      --ink: #172b25;
+      --muted: #66736b;
+      --green: #1e5944;
+      --green-dark: #123b2e;
+      --lime: #d8ef83;
+      --coral: #f18b70;
+      --gold: #e9bd68;
+      --line: rgba(23,43,37,.13);
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 22px 60px rgba(27,54,43,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .announcement { background: var(--green-dark); color: #e9f0d8; text-align: center; padding: 9px 15px; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+    .announcement b { color: var(--lime); font-weight: 800; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(245,242,233,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.06em; font-size: 22px; }
+    .logo-mark { width: 38px; height: 38px; border-radius: 50% 50% 50% 12px; display: grid; place-items: center; background: var(--lime); color: var(--green-dark); font-size: 17px; transform: rotate(-8deg); }
+    .logo-word span { color: var(--green); }
+    .nav-links { display: flex; gap: 30px; align-items: center; font-size: 12px; font-weight: 700; color: #52635a; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border-radius: 4px; border: 1px solid transparent; font-size: 12px; font-weight: 800; letter-spacing: .015em; cursor: pointer; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { background: var(--green); color: white; }
+    .btn-dark:hover { background: var(--green-dark); }
+    .btn-paper { border-color: var(--line); color: var(--ink); background: transparent; }
+    .btn-lime { background: var(--lime); color: var(--green-dark); }
+    .menu { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); width: 42px; height: 42px; font-size: 21px; cursor: pointer; }
+    .hero { padding: 76px 0 70px; overflow: hidden; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: 65px; align-items: center; }
+    .overline { display: flex; align-items: center; gap: 12px; color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .overline:before { content: ""; display: block; width: 34px; height: 1px; background: var(--coral); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 23px 0 20px; max-width: 650px; font: 600 clamp(48px, 6.1vw, 78px)/1.02 var(--serif); letter-spacing: -.055em; }
+    h1 em { color: var(--green); font-weight: 500; }
+    .hero-copy { max-width: 520px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin: 28px 0 24px; }
+    .hero-meta { display: flex; align-items: center; gap: 13px; color: var(--muted); font-size: 11px; }
+    .avatars { display: flex; }
+    .avatars i { width: 25px; height: 25px; border: 2px solid var(--paper); border-radius: 50%; margin-left: -7px; background: var(--coral); }
+    .avatars i:first-child { margin-left: 0; background: #b5c8a4; }
+    .avatars i:nth-child(2) { background: #e6bc77; }
+    .avatars i:nth-child(3) { background: #9ba9d1; }
+    .hero-art { min-height: 490px; position: relative; display: grid; place-items: center; }
+    .art-circle { position: absolute; width: 420px; height: 420px; border-radius: 50%; background: #e8e5d7; border: 1px solid rgba(23,43,37,.08); }
+    .art-circle:before { content: ""; position: absolute; inset: 28px; border: 1px dashed rgba(30,89,68,.25); border-radius: 50%; }
+    .film-card { position: relative; z-index: 2; width: min(370px, 88%); padding: 13px; background: var(--paper-light); box-shadow: 0 28px 70px rgba(23,43,37,.18); transform: rotate(3deg); }
+    .film-image { height: 320px; position: relative; overflow: hidden; background: linear-gradient(155deg, #c8d2ad 0%, #8fa98b 48%, #3c6854 49%, #1c4939 100%); }
+    .film-image:before { content: ""; position: absolute; width: 245px; height: 245px; border-radius: 50%; background: rgba(242,216,156,.78); top: 22px; left: 54px; }
+    .film-image:after { content: ""; position: absolute; width: 410px; height: 190px; border-radius: 50% 50% 0 0; background: #234f3e; left: -25px; bottom: -100px; box-shadow: 0 -35px 0 rgba(35,79,62,.5); }
+    .film-play { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 62px; height: 62px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-light); color: var(--green); padding-left: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+    .film-tag { position: absolute; z-index: 4; left: 16px; bottom: 15px; color: white; font-size: 9px; letter-spacing: .16em; font-weight: 800; text-transform: uppercase; }
+    .film-caption { padding: 15px 7px 6px; display: flex; justify-content: space-between; align-items: center; }
+    .film-caption strong { font: 600 18px var(--serif); }
+    .film-caption span { color: var(--green); font-size: 10px; font-weight: 800; }
+    .sticker { position: absolute; z-index: 4; display: grid; place-items: center; text-align: center; border-radius: 50%; box-shadow: var(--shadow); }
+    .sticker-reward { width: 116px; height: 116px; right: 0; top: 46px; background: var(--lime); color: var(--green-dark); transform: rotate(9deg); }
+    .sticker-reward small { font-size: 8px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .sticker-reward strong { font: 700 25px var(--serif); line-height: 1.05; }
+    .sticker-ref { width: 93px; height: 93px; left: 0; bottom: 40px; background: var(--coral); color: #3f261f; transform: rotate(-12deg); }
+    .sticker-ref strong { font: 700 24px var(--serif); }
+    .sticker-ref small { font-size: 8px; font-weight: 800; text-transform: uppercase; }
+    .hero-index { position: absolute; right: 0; bottom: 3px; font: italic 12px var(--serif); color: #8b9487; }
+    .trust-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
+    .trust-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 10px; color: #65736a; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .trust-item b { color: var(--green); font-size: 17px; }
+    section.content { padding: 100px 0; }
+    .section-top { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 43px; }
+    .section-top > div { max-width: 640px; }
+    .section-top h2, .center-heading h2 { margin: 14px 0 0; font: 600 clamp(35px, 4.5vw, 54px)/1.1 var(--serif); letter-spacing: -.045em; }
+    .section-top p { max-width: 330px; color: var(--muted); font-size: 13px; margin-bottom: 5px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .step { padding: 27px 23px 30px 0; border-right: 1px solid var(--line); margin-right: 23px; }
+    .step:last-child { border: 0; margin: 0; }
+    .step-num { font: italic 13px var(--serif); color: var(--coral); }
+    .step-icon { font-size: 24px; margin: 23px 0 12px; }
+    .step h3 { margin: 0 0 9px; font: 600 22px var(--serif); }
+    .step p { color: var(--muted); font-size: 12px; margin: 0; }
+    .earn-section { background: var(--green-dark); color: white; position: relative; overflow: hidden; }
+    .earn-section:after { content: "100"; position: absolute; right: -15px; bottom: -150px; color: rgba(255,255,255,.035); font: 700 390px/1 var(--serif); pointer-events: none; }
+    .earn-grid { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: 75px; position: relative; z-index: 1; }
+    .earn-section .overline { color: var(--lime); }
+    .earn-section h2 { margin: 18px 0; font: 600 clamp(39px, 4.8vw, 58px)/1.08 var(--serif); letter-spacing: -.045em; }
+    .earn-section .earn-copy { max-width: 540px; color: #c1d0c6; font-size: 14px; }
+    .big-reward { display: inline-flex; align-items: baseline; gap: 11px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.25); margin: 12px 0 22px; }
+    .big-reward strong { color: var(--lime); font: 600 53px var(--serif); letter-spacing: -.04em; }
+    .big-reward span { color: #c5d2c9; font-size: 12px; }
+    .earn-points { display: grid; gap: 11px; margin: 18px 0 28px; }
+    .earn-points div { display: flex; gap: 11px; color: #e0e8e1; font-size: 12px; }
+    .earn-points b { color: var(--lime); }
+    .calculator { padding: 29px; background: #f7f4e9; color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,.16); }
+    .calculator-label { color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .calculator h3 { font: 600 27px var(--serif); margin: 8px 0 5px; }
+    .calculator p { color: var(--muted); font-size: 11px; }
+    .range-row { display: flex; justify-content: space-between; margin: 25px 0 8px; font-size: 11px; font-weight: 700; }
+    input[type=range] { width: 100%; accent-color: var(--green); cursor: pointer; }
+    .calc-output { background: var(--lime); padding: 19px; margin-top: 20px; }
+    .calc-output small { display: block; color: #52623c; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .calc-output strong { display: block; color: var(--green-dark); font: 700 36px var(--serif); }
+    .calc-output em { color: #52623c; font-size: 9px; font-style: normal; }
+    .referral { background: #e8e8d9; }
+    .referral-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .referral h2 { font: 600 clamp(38px, 4.6vw, 55px)/1.08 var(--serif); letter-spacing: -.045em; margin: 17px 0; }
+    .referral p { max-width: 500px; color: var(--muted); font-size: 14px; }
+    .referral-terms { border-left: 2px solid var(--coral); padding-left: 15px; color: #6c7469; font-size: 11px; margin: 20px 0 25px; }
+    .referral-visual { min-height: 310px; display: grid; place-items: center; position: relative; }
+    .referral-disc { width: 270px; height: 270px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--coral); color: #3d261f; transform: rotate(-8deg); box-shadow: 20px 20px 0 rgba(30,89,68,.1); }
+    .referral-disc small { display: block; font-size: 10px; letter-spacing: .15em; font-weight: 800; }
+    .referral-disc strong { display: block; font: 700 83px/.95 var(--serif); letter-spacing: -.07em; }
+    .referral-disc span { font-size: 11px; font-weight: 800; }
+    .orbit-note { position: absolute; right: 2%; top: 8%; background: var(--paper-light); padding: 13px 16px; box-shadow: var(--shadow); font-size: 10px; font-weight: 800; transform: rotate(5deg); }
+    .orbit-note b { display: block; font: 600 19px var(--serif); color: var(--green); }
+    .payments { background: var(--paper-light); }
+    .center-heading { text-align: center; max-width: 700px; margin: 0 auto 43px; }
+    .center-heading p { color: var(--muted); font-size: 13px; margin: 13px auto 0; max-width: 540px; }
+    .payment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 900px; margin: auto; }
+    .payment { border: 1px solid var(--line); padding: 25px; display: flex; align-items: center; gap: 17px; background: white; }
+    .payment-symbol { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; font-size: 17px; font-weight: 800; }
+    .payment:nth-child(1) .payment-symbol { background: #e5f3e9; color: #087c43; }
+    .payment:nth-child(2) .payment-symbol { background: #fbe9e9; color: #c72d3d; }
+    .payment:nth-child(3) .payment-symbol { background: #e9effb; color: #345caa; }
+    .payment h3 { font: 600 18px var(--serif); margin: 0 0 3px; }
+    .payment p { color: var(--muted); font-size: 10px; margin: 0; }
+    .payment-foot { text-align: center; color: var(--muted); font-size: 11px; margin: 24px 0 0; }
+    .guidelines { background: var(--paper); }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .guide-card { padding: 30px; border: 1px solid var(--line); }
+    .guide-card.good { background: #e8eddf; }
+    .guide-card.no { background: #f5e6de; }
+    .guide-card h3 { font: 600 24px var(--serif); margin: 0 0 17px; }
+    .guide-card ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .guide-card li { display: flex; gap: 10px; color: #5e6a60; font-size: 12px; }
+    .guide-card.good li:before { content: "✓"; color: var(--green); font-weight: 900; }
+    .guide-card.no li:before { content: "×"; color: #b24c37; font-weight: 900; }
+    .faq { background: var(--paper-light); }
+    .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; }
+    .faq-intro h2 { font: 600 45px/1.1 var(--serif); letter-spacing: -.04em; }
+    .faq-intro p { color: var(--muted); font-size: 13px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-q { width: 100%; padding: 19px 0; display: flex; justify-content: space-between; gap: 20px; text-align: left; border: 0; background: none; color: var(--ink); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .faq-q span:last-child { color: var(--green); font-size: 18px; transition: transform .2s; }
+    .faq-a { display: none; color: var(--muted); font-size: 12px; padding: 0 30px 18px 0; }
+    .faq-item.active .faq-a { display: block; }
+    .faq-item.active .faq-q span:last-child { transform: rotate(45deg); }
+    .final-cta { background: var(--lime); padding: 70px 0; text-align: center; }
+    .final-cta h2 { max-width: 720px; margin: 0 auto 14px; font: 600 clamp(38px, 5vw, 58px)/1.08 var(--serif); letter-spacing: -.05em; }
+    .final-cta p { max-width: 500px; margin: 0 auto 24px; color: #536044; font-size: 13px; }
+    footer { background: var(--green-dark); color: #dce6dc; padding: 55px 0 23px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 35px; padding-bottom: 40px; }
+    footer .logo { color: white; }
+    footer .logo-word span { color: var(--lime); }
+    footer .logo-mark { background: var(--lime); }
+    .footer-about { max-width: 290px; margin: 16px 0 0; color: #a9bdb0; font-size: 11px; }
+    .footer-col h4 { color: var(--lime); font-size: 10px; text-transform: uppercase; letter-spacing: .13em; margin: 5px 0 15px; }
+    .footer-col a { display: block; color: #b6c7bc; font-size: 11px; margin: 9px 0; }
+    .footer-col a:hover { color: white; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 19px; color: #91a99a; font-size: 10px; }
+    .legal-note { max-width: 850px; color: #8fa698; font-size: 9px; margin: 14px 0 0; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 16px; }
+      .hero-grid { gap: 20px; }
+      .hero-art { min-height: 420px; }
+      .art-circle { width: 350px; height: 350px; }
+      .film-image { height: 275px; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .step:nth-child(2) { border-right: 0; margin-right: 0; }
+      .step:nth-child(3), .step:nth-child(4) { border-top: 1px solid var(--line); }
+      .earn-grid { gap: 35px; }
+      .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 32px, 560px); }
+      .nav { min-height: 68px; }
+      .menu { display: block; }
+      .nav-cta .btn-paper { display: none; }
+      .nav-cta .btn { padding: 11px 13px; font-size: 10px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 10px 22px 20px; background: var(--paper-light); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .hero { padding: 56px 0 45px; }
+      .hero-grid, .earn-grid, .referral-grid, .faq-layout { grid-template-columns: 1fr; }
+      h1 { font-size: clamp(47px, 13vw, 66px); }
+      .hero-copy { font-size: 13px; }
+      .hero-art { min-height: 390px; margin: 10px 8px 0; }
+      .art-circle { width: min(340px, 88vw); height: min(340px, 88vw); }
+      .film-card { max-width: 310px; }
+      .film-image { height: 255px; }
+      .film-image:before { width: 190px; height: 190px; left: 50px; }
+      .sticker-reward { width: 95px; height: 95px; right: -4px; top: 28px; }
+      .sticker-reward strong { font-size: 21px; }
+      .sticker-ref { width: 78px; height: 78px; left: -3px; bottom: 28px; }
+      .sticker-ref strong { font-size: 20px; }
+      .hero-index { display: none; }
+      .trust-inner { justify-content: center; gap: 16px 24px; }
+      .trust-item { font-size: 8px; }
+      section.content { padding: 70px 0; }
+      .section-top { display: block; margin-bottom: 30px; }
+      .section-top p { margin-top: 16px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .step { padding: 22px 14px 24px 0; margin-right: 14px; }
+      .step:nth-child(2) { margin: 0; padding-right: 0; }
+      .step:nth-child(3) { border-top: 1px solid var(--line); }
+      .step:nth-child(4) { border-top: 1px solid var(--line); margin: 0; padding-right: 0; }
+      .step h3 { font-size: 19px; }
+      .earn-grid { gap: 28px; }
+      .earn-section:after { font-size: 250px; bottom: -80px; }
+      .calculator { padding: 23px; }
+      .referral-grid { gap: 25px; }
+      .referral-visual { min-height: 270px; }
+      .referral-disc { width: 220px; height: 220px; }
+      .referral-disc strong { font-size: 67px; }
+      .orbit-note { right: 0; top: 0; }
+      .payment-grid { grid-template-columns: 1fr; }
+      .payment { padding: 17px 20px; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .faq-layout { gap: 25px; }
+      .faq-intro h2 { font-size: 39px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px 18px; }
+      .footer-grid > :first-child { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 390px) {
+      .nav-cta .btn-dark { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step:nth-child(2), .step:nth-child(3), .step:nth-child(4) { border-right: 0; border-top: 1px solid var(--line); margin: 0; padding: 20px 0; }
+      .step:first-child { border-top: 0; }
+      .trust-item { width: 42%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little creativity can go a long way — <b>100 PKR for every approved video</b></div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#home" aria-label="Clickmint home"><span class="logo-mark">↗</span><span class="logo-word">clickmint<span>.click</span></span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#how">How it works</a><a href="#rewards">Rewards</a><a href="#referrals">Referrals</a><a href="#standards">Video standards</a><a href="#faq">FAQs</a>
+      </nav>
+      <div class="nav-cta"><a class="btn btn-paper" href="#how">Discover</a><a class="btn btn-dark" href="#join">Join Clickmint ↗</a></div>
+      <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="overline">A home for creative people</div>
+          <h1>Make something.<br><em>Earn something.</em></h1>
+          <p class="hero-copy">Your ideas deserve an audience — and a reward. Create original, high-quality videos, submit your best work, and earn <strong>100 PKR for every video approved</strong> by Clickmint.</p>
+          <div class="hero-actions"><a class="btn btn-dark" href="#join">Start creating <span>↗</span></a><a class="btn btn-paper" href="#how">See how it works <span>↓</span></a></div>
+          <div class="hero-meta"><div class="avatars"><i></i><i></i><i></i></div><span>Made for creators who care about quality and originality.</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="art-circle"></div>
+          <div class="film-card">
+            <div class="film-image"><div class="film-play">▶</div><span class="film-tag">An original point of view</span></div>
+            <div class="film-caption"><strong>Your next great idea.</strong><span>CREATOR STORY 001</span></div>
+          </div>
+          <div class="sticker sticker-reward"><div><small>Approved video</small><strong>100 PKR</strong></div></div>
+          <div class="sticker sticker-ref"><div><strong>10%</strong><small>Invite & earn</small></div></div>
+          <span class="hero-index">01 / CREATE WITH PURPOSE</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="wrap trust-inner">
+      <div class="trust-item"><b>✳</b> Original content first</div><div class="trust-item"><b>↗</b> Rewards for approved work</div><div class="trust-item"><b>◎</b> Local payout options</div><div class="trust-item"><b>＋</b> Share the opportunity</div>
+    </div></div>
+
+    <section class="content" id="how">
+      <div class="wrap">
+        <div class="section-top"><div><div class="overline">The process</div><h2>Four steps from idea<br>to <em>earning.</em></h2></div><p>No complicated process. Bring your creativity, follow the guidelines, and submit videos that are genuinely yours.</p></div>
+        <div class="steps">
+          <article class="step"><span class="step-num">01 — THE IDEA</span><div class="step-icon">✎</div><h3>Create</h3><p>Make an original, engaging video with clear visuals and sound.</p></article>
+          <article class="step"><span class="step-num">02 — THE UPLOAD</span><div class="step-icon">⇧</div><h3>Submit</h3><p>Send your video through your Clickmint account for review.</p></article>
+          <article class="step"><span class="step-num">03 — THE REVIEW</span><div class="step-icon">✳</div><h3>Get approved</h3><p>Our review process checks originality, quality and policy compliance.</p></article>
+          <article class="step"><span class="step-num">04 — THE REWARD</span><div class="step-icon">↗</div><h3>Get rewarded</h3><p>Earn 100 PKR for each approved video and build your balance.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content earn-section" id="rewards">
+      <div class="wrap earn-grid">
+        <div>
+          <div class="overline">A clear reward for good work</div>
+          <h2>Your creativity.<br>Your contribution.<br><em>Your reward.</em></h2>
+          <p class="earn-copy">Every video that meets Clickmint's standards and receives approval earns a fixed reward. Create consistently, keep your work original, and watch your approved rewards add up.</p>
+          <div class="big-reward"><strong>100 PKR</strong><span>per approved video</span></div>
+          <div class="earn-points"><div><b>✓</b> Reward is credited only after video approval.</div><div><b>✓</b> Minimum withdrawal threshold is 1,000 PKR.</div><div><b>✓</b> Withdraw through supported local payment methods.</div></div>
+          <a class="btn btn-lime" href="#join">Become a creator ↗</a>
+        </div>
+        <div class="calculator">
+          <span class="calculator-label">A simple earning illustration</span>
+          <h3>What could your approved videos add up to?</h3>
+          <p>Move the slider to estimate rewards at 100 PKR per approved video.</p>
+          <div class="range-row"><label for="videoRange">Approved videos</label><strong><span id="videoNumber">12</span> videos</strong></div>
+          <input id="videoRange" type="range" min="1" max="100" value="12">
+          <div class="calc-output"><small>Estimated video rewards</small><strong id="totalReward">1,200 PKR</strong><em>Illustrative only. Approval is required; earnings are not guaranteed.</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content referral" id="referrals">
+      <div class="wrap referral-grid">
+        <div>
+          <div class="overline">Good things are better shared</div>
+          <h2>Bring your people.<br>Grow <em>together.</em></h2>
+          <p>Invite friends to Clickmint using your referral link. When they earn eligible rewards from approved videos, you receive a 10% referral commission on those eligible video earnings.</p>
+          <div class="referral-terms">Referral commission applies to eligible approved-video rewards generated by directly referred users, subject to the platform's referral terms and anti-abuse checks.</div>
+          <a class="btn btn-dark" href="#join">Invite your first friend ↗</a>
+        </div>
+        <div class="referral-visual"><div class="referral-disc"><div><small>YOUR REFERRAL SHARE</small><strong>10%</strong><span>COMMISSION</span></div></div><div class="orbit-note">Your network, your upside<b>Invite • Create • Earn</b></div></div>
+      </div>
+    </section>
+
+    <section class="content payments" id="payments">
+      <div class="wrap">
+        <div class="center-heading"><div class="overline" style="justify-content:center">Local ways to receive rewards</div><h2>Simple withdrawals.<br><em>Familiar options.</em></h2><p>When your available balance reaches the minimum threshold, you can request a withdrawal to a supported local payment method in Pakistan.</p></div>
+        <div class="payment-grid">
+          <article class="payment"><div class="payment-symbol">E</div><div><h3>Easypaisa</h3><p>Mobile wallet</p></div></article>
+          <article class="payment"><div class="payment-symbol">J</div><div><h3>JazzCash</h3><p>Mobile wallet</p></div></article>
+          <article class="payment"><div class="payment-symbol">▤</div><div><h3>Bank account</h3><p>Supported local banks</p></div></article>
+        </div>
+        <p class="payment-foot">Minimum withdrawal: <strong>1,000 PKR</strong> · All requests are subject to verification and processing.</p>
+      </div>
+    </section>
+
+    <section class="content guidelines" id="standards">
+      <div class="wrap">
+        <div class="section-top"><div><div class="overline">The Clickmint standard</div><h2>Originality is the<br><em>whole point.</em></h2></div><p>We want a platform that respects creators and the work they put into every frame. Make sure every submission meets these standards.</p></div>
+        <div class="guide-grid">
+          <div class="guide-card good"><h3>What we love to see</h3><ul><li>Videos you created yourself.</li><li>Clear picture, clean sound and thoughtful editing.</li><li>Music, footage and graphics you own or are licensed to use.</li><li>Fresh ideas, useful stories and creative perspectives.</li></ul></div>
+          <div class="guide-card no"><h3>What won't be approved</h3><ul><li>Copied, stolen or re-uploaded videos.</li><li>Copyrighted material used without permission.</li><li>Low-resolution, blurry or poor-quality submissions.</li><li>Duplicate, spam, deceptive or manipulated submissions.</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content faq" id="faq">
+      <div class="wrap faq-layout">
+        <div class="faq-intro"><div class="overline">A few details</div><h2>Good questions.<br><em>Clear answers.</em></h2><p>Still curious? Here are a few things worth knowing before you get started.</p></div>
+        <div class="faq-list">
+          <div class="faq-item active"><button class="faq-q" aria-expanded="true"><span>How much do I earn for one video?</span><span>＋</span></button><div class="faq-a">You receive 100 PKR for each video that passes the review process and is approved under Clickmint's quality and content rules.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>What is the minimum withdrawal?</span><span>＋</span></button><div class="faq-a">The minimum withdrawal amount is 1,000 PKR. Requests are subject to account verification and processing.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>How does the 10% referral commission work?</span><span>＋</span></button><div class="faq-a">You earn a 10% commission on eligible approved-video rewards generated by users who joined through your referral link, subject to the referral terms.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Which payment methods can I use?</span><span>＋</span></button><div class="faq-a">Planned local payout methods include Easypaisa, JazzCash and supported Pakistani bank accounts.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Can I upload a video made by someone else?</span><span>＋</span></button><div class="faq-a">Only submit videos you created or have permission and the necessary rights to use. Unauthorized copyrighted content is not accepted.</div></div>
+          <div class="faq-item"><button class="faq-q" aria-expanded="false"><span>Does every submitted video get paid?</span><span>＋</span></button><div class="faq-a">No. A video must be reviewed and approved before its reward is credited. Submission alone does not guarantee payment.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="join"><div class="wrap"><h2>Your next idea could be worth more than you think.</h2><p>Bring your creativity to Clickmint. Make original videos, submit your best work and earn rewards when they're approved.</p><a class="btn btn-dark" href="mailto:hello@clickmint.click?subject=Join%20Clickmint">Start your creator journey ↗</a></div></section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="logo" href="#home"><span class="logo-mark">↗</span><span class="logo-word">clickmint<span>.click</span></span></a><p class="footer-about">A place for original video creators. Make something worth sharing, submit your work and earn for approved videos.</p></div>
+        <div class="footer-col"><h4>Explore</h4><a href="#home">Home</a><a href="#how">How it works</a><a href="#rewards">Video rewards</a><a href="#referrals">Referral program</a></div>
+        <div class="footer-col"><h4>Creator help</h4><a href="#standards">Video standards</a><a href="#faq">FAQs</a><a href="mailto:hello@clickmint.click">Contact</a></div>
+        <div class="footer-col"><h4>Information</h4><a href="terms.html">Terms & conditions</a><a href="privacy.html">Privacy policy</a><a href="copyright.html">Copyright policy</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Clickmint.click. All rights reserved.</span><span>Made for the makers. ✳</span></div>
+      <p class="legal-note">Rewards are conditional on video approval, account verification and the platform's published terms. Figures shown in examples are illustrative and are not a guarantee of income. Payment availability and processing depend on supported providers and operational arrangements.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.querySelectorAll('.faq-q').forEach(button => button.addEventListener('click', () => {
+      const item = button.closest('.faq-item');
+      const open = item.classList.toggle('active');
+      button.setAttribute('aria-expanded', String(open));
+    }));
+    const range = document.getElementById('videoRange');
+    const number = document.getElementById('videoNumber');
+    const total = document.getElementById('totalReward');
+    const formatPKR = value => new Intl.NumberFormat('en-PK').format(value) + ' PKR';
+    function updateEstimate() {
+      const count = Number(range.value);
+      number.textContent = count;
+      total.textContent = formatPKR(count * 100);
+    }
+    range.addEventListener('input', updateEstimate);
+    updateEstimate();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
