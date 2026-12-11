@@ -35,8 +35,18 @@ document.querySelectorAll('.toggle-pass').forEach(btn => btn.addEventListener('c
   btn.setAttribute('aria-pressed', String(reveal));
 }));
 
-const { data: currentData } = await supabase.auth.getSession();
-if (currentData?.session) window.location.replace('/dashboard/');
+// Check for an existing session without allowing a temporary network error
+// to interrupt the normal login form.
+try {
+  const { data: currentData, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError) throw sessionError;
+  if (currentData?.session?.user) {
+    window.location.replace('/dashboard/');
+  }
+} catch (sessionError) {
+  console.warn('Could not check the existing sign-in session:', sessionError);
+  showMessage('We could not check your existing session. You can still sign in below.');
+}
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
