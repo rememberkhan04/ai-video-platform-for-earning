@@ -539,7 +539,22 @@ submitVideoButton.addEventListener('click', async () => {
 function setScanStatusError() { document.getElementById('scanStatus').textContent = 'Error'; }
 
 supabase.auth.onAuthStateChange((event) => {
-  if (event === 'SIGNED_OUT') openLogin();
+  if (event !== 'SIGNED_OUT' || !activeUser) return;
+
+  // A SIGNED_OUT event can occur while Supabase is reconciling or refreshing
+  // a browser session. Confirm that the session is truly gone before leaving
+  // the dashboard; otherwise the login page can immediately send the user back.
+  setTimeout(async () => {
+    try {
+      const { data, error } = await supabase.auth.getSession();
+      if (!error && !data?.session?.user) {
+        activeUser = null;
+        openLogin();
+      }
+    } catch (error) {
+      console.warn('Could not confirm sign-out state; staying on dashboard:', error);
+    }
+  }, 300);
 });
 
 document.getElementById('logoutButton').addEventListener('click', async () => {
